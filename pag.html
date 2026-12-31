@@ -1,23 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
   <head>
-        <h1>{{.PageTitle}}</h1>
-        <ul>
-            {{range .Files}}
-                {{if .Directory}}
-                    <li> <a href={{.URL}}>{{.Name}} </a> </li>
-                {{else}}
-                    <li> <a href={{.URL}} download>{{.Name}} </a> </li>
-                {{end}}
-
-            {{end}}
-        </ul>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explorador de archivos</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        box-sizing: border-box;
+        max-width: 52rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+      }
+      h1 { margin-bottom: .25rem; }
+      .location { margin-top: 0; color: #777; overflow-wrap: anywhere; }
+      .actions { margin: 1.5rem 0; }
+      a { color: #1769aa; text-decoration: none; }
+      a:hover, a:focus-visible { text-decoration: underline; }
+      ul { padding: 0; list-style: none; border-top: 1px solid #8885; }
+      li { padding: .65rem .25rem; border-bottom: 1px solid #8885; overflow-wrap: anywhere; }
+      .icon { display: inline-block; width: 1.5rem; }
+      .empty { color: #777; }
+    </style>
   </head>
   <body>
-    <h1>{{.PageBody}}</h1>
-    <button type="button" onclick="location.href='/';"> </a>>Home</button>
+    <main>
+      <h1>Explorador de archivos</h1>
+      <p class="location">Carpeta actual: <strong>{{.Path}}</strong></p>
+
+      {{if .HasParent}}
+        <p class="actions"><a href="{{.ParentURL}}">← Carpeta anterior</a></p>
+      {{end}}
+
+      {{if .Entries}}
+        <ul aria-label="Archivos y carpetas">
+          {{range .Entries}}
+            <li>
+              {{if .Dir}}
+                <span class="icon" aria-hidden="true">📁</span><a href="{{.URL}}">{{.Name}}</a>
+              {{else}}
+                <span class="icon" aria-hidden="true">📄</span><a href="{{.URL}}">{{.Name}}</a>
+              {{end}}
+            </li>
+          {{end}}
+        </ul>
+      {{else}}
+        <p class="empty">Esta carpeta está vacía.</p>
+      {{end}}
+    </main>
   </body>
 </html>
-
-
-
