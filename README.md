@@ -2,6 +2,8 @@
 
 Explorador de archivos web pequeño, escrito en Go y sin dependencias externas.
 
+![Captura del explorador de archivos](screenshot.png)
+
 ## Requisitos
 
 - Go 1.22 o posterior.
